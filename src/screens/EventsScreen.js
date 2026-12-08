@@ -16,12 +16,15 @@ function getDate(val) {
   return val?.toDate ? val.toDate() : new Date(val);
 }
 function formatFull(val) {
+  if (!val) return 'Date TBA';
   return getDate(val).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 function formatTime(val) {
+  if (!val) return 'Time TBA';
   return getDate(val).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 }
 function isComingSoon(val) {
+  if (!val) return false;
   const diff = (getDate(val) - new Date()) / (1000 * 60 * 60 * 24);
   return diff >= 0 && diff <= 7;
 }
@@ -111,7 +114,9 @@ export default function EventsScreen() {
   const { data, loading, error } = useEvents();
   const [selected, setSelected] = useState(null);
 
-  const upcoming = data.filter((e) => getDate(e.date) >= new Date());
+  const upcoming = data
+    .filter((e) => !e.date || getDate(e.date) >= new Date())
+    .sort((a, b) => !a.date - !b.date);
   const featured = upcoming.find((e) => e.featured) || upcoming[0];
   const rest     = upcoming.filter((e) => e.id !== featured?.id);
 
@@ -194,8 +199,8 @@ export default function EventsScreen() {
               )}
               {!ev.imageUrl && (
                 <View style={styles.evDate}>
-                  <Text style={styles.evDay}>{d.getDate()}</Text>
-                  <Text style={styles.evMon}>{d.toLocaleString('en', { month: 'short' }).toUpperCase()}</Text>
+                  <Text style={styles.evDay}>{ev.date ? d.getDate() : '?'}</Text>
+                  <Text style={styles.evMon}>{ev.date ? d.toLocaleString('en', { month: 'short' }).toUpperCase() : 'TBA'}</Text>
                 </View>
               )}
               <View style={{ flex: 1 }}>

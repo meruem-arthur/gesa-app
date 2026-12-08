@@ -167,7 +167,8 @@ export default function HomeScreen({ navigation }) {
   const { data: events, loading: eLoad } = useEvents();
 
   const upcoming = events
-    .filter(e => getDate(e.date) >= new Date())
+    .filter(e => !e.date || getDate(e.date) >= new Date())
+    .sort((a, b) => !a.date - !b.date)
     .slice(0, 4);
 
   return (
@@ -269,14 +270,14 @@ export default function HomeScreen({ navigation }) {
                 >
                   <GlassCard tint={COLORS.p400} radius={RADIUS.md} intensity={18} edge={0.25} style={styles.evRow}>
                   <View style={styles.evDate}>
-                    <Text style={styles.evDay}>{d.getDate()}</Text>
-                    <Text style={styles.evMon}>{d.toLocaleString('en', { month: 'short' }).toUpperCase()}</Text>
+                    <Text style={styles.evDay}>{ev.date ? d.getDate() : '?'}</Text>
+                    <Text style={styles.evMon}>{ev.date ? d.toLocaleString('en', { month: 'short' }).toUpperCase() : 'TBA'}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.evTitle}>{ev.title}</Text>
                     <Text style={styles.evLoc}>{ev.location}</Text>
                   </View>
-                  {isComingSoon(ev.date) && (
+                  {!!ev.date && isComingSoon(ev.date) && (
                     <View style={styles.soonTag}><Text style={styles.soonTx}>Soon</Text></View>
                   )}
                   </GlassCard>
