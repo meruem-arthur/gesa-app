@@ -45,6 +45,12 @@
         "projectId": "aa0726ce-a058-4583-ab26-dd4fb2fa7b89"
       }
     },
-    "owner": "meruem999"
+    "owner": "meruem999",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/aa0726ce-a058-4583-ab26-dd4fb2fa7b89"
+    }
   }
 }

@@ -122,3 +122,19 @@ npx eas build -p android --profile preview
 - Admin upload panel
 - Search
 - Student cohort directory
+
+## Over-the-air updates (EAS Update)
+
+Students install a build once; JavaScript/asset changes then reach them without a new install.
+
+    # publish an update to everyone on the Play Store build
+    eas update --channel production --message "what changed"
+
+    # try it first on a preview (APK) build
+    eas update --channel preview --message "what changed"
+
+- A build only receives updates from its own channel (set per profile in `eas.json`).
+- Updates only reach builds with the same `version` in `app.json` (runtimeVersion policy: appVersion).
+- **Needs a new build + store release instead:** adding/removing a native library, upgrading the Expo SDK,
+  changing the icon/splash/permissions/package name. When you do that, raise `version` in `app.json`.
+- Users get an update the next time they open the app (downloaded in the background, applied on the launch after).
